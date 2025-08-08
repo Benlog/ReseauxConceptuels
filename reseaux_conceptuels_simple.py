@@ -1,6 +1,7 @@
 """Base module for conceptual networks."""
 from abc import ABC, abstractmethod
 from typing import Dict, List, Tuple
+from copy import deepcopy
 
 
 class AbcReseauConceptuelSimple(ABC):
@@ -104,7 +105,7 @@ class SimpleReseauConceptuelSimple(AbcReseauConceptuelSimple):
         :return: liste de doublé (moyen, [destinations])
         :rtype: iterable of tuple
         """
-        return [(b[0], b[1].copy()) for b in self._data[fro].items()]
+        return [(b[0], deepcopy(b[1])) for b in self._data[fro].items()]
 
     def remove_first_relation(self, fro: int, by: int, to: int) -> None:
         """
